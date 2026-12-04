@@ -1211,6 +1211,11 @@ cloudPull(true);
 setInterval(()=>cloudPull(true), 20000);
 if(logged) showAdmin();
 else if(sessionStorage.getItem('bt_entered')==='1') enterStore();
+// تهيئة Supabase
+const SUPABASE_URL = "https://wygxqzprmahfuqapgytm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_aT0vv-jUQAVR9sMcbi__CQ_SEGFO3bL";
+const _supabase = globalThis.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  
 </script>
 </body>
 </html>
