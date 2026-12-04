@@ -1197,8 +1197,8 @@ function saveProduct(id){
 }
 function deleteProduct(id){ if(confirm('حذف؟')){products=products.filter(x=>x.id!==id);save();renderAdmin();} }
 function saveSettings(){ settings={name:document.getElementById('shopName').value.trim()||DEFAULT_SETTINGS.name,phone:document.getElementById('shopPhone').value.trim()||DEFAULT_SETTINGS.phone,free:Number(document.getElementById('freeShipping').value)||0,adminUser:document.getElementById('adminUserInput').value.trim()||DEFAULT_SETTINGS.adminUser,adminPass:document.getElementById('adminPassInput').value||DEFAULT_SETTINGS.adminPass,cliqAlias:document.getElementById('cliqAliasInput').value.trim()||DEFAULT_SETTINGS.cliqAlias,cliqBank:document.getElementById('cliqBankInput').value.trim()||DEFAULT_SETTINGS.cliqBank,cliqHolder:document.getElementById('cliqHolderInput').value.trim()||DEFAULT_SETTINGS.cliqHolder}; const fb=document.getElementById('fbUrlInput')?.value.trim()||'';
-  localStorage.setItem('bt_fb_url', fb);
-  writeLS('bt_settings',settings);
+  const { error } = await _supabase.from('store_data').upsert({ id: 1, data: settings });
+                        
   if(fb){ cloudPut('settings',settings); cloudPut('products',products); cloudPut('offerCfg',offerCfg); cloudPut('coupons',coupons); }
   applyBranding(); toast('تم حفظ الإعدادات'); }
 function exportBackup(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify({products,settings,offerCfg,coupons,orders,customers,returns},null,2)],{type:'application/json'})); a.download='batayneh_backup.json'; a.click(); }
